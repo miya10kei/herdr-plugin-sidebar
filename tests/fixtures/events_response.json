@@ -1,0 +1,251 @@
+{
+  "accessRole": "owner",
+  "items": [
+    {
+      "id": "ev-workinglocation",
+      "eventType": "workingLocation",
+      "status": "confirmed",
+      "summary": "リモート勤務",
+      "start": {
+        "date": "2026-08-05"
+      },
+      "end": {
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "ev-allday",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "全社イベント",
+      "start": {
+        "date": "2026-08-05"
+      },
+      "end": {
+        "date": "2026-08-06"
+      }
+    },
+    {
+      "id": "ev-ooo",
+      "eventType": "outOfOffice",
+      "status": "confirmed",
+      "summary": "☀️ 集中時間",
+      "start": {
+        "dateTime": "2026-08-05T00:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T09:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-meet",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "定例MTG",
+      "hangoutLink": "https://meet.google.com/abc-defg-hij",
+      "start": {
+        "dateTime": "2026-08-05T11:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T12:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "attendees": [
+        {
+          "email": "me@example.com",
+          "self": true,
+          "responseStatus": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "ev-utc-suffix",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "UTC表記イベント",
+      "start": {
+        "dateTime": "2026-08-05T03:00:00Z"
+      },
+      "end": {
+        "dateTime": "2026-08-05T04:00:00Z"
+      }
+    },
+    {
+      "id": "ev-millis",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "ミリ秒付きイベント",
+      "start": {
+        "dateTime": "2026-08-05T13:00:00.123+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T13:30:00.456+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-zoom-location",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "社外MTG (Zoom)",
+      "location": "https://us02web.zoom.us/j/1234567890?pwd=abcDEF",
+      "start": {
+        "dateTime": "2026-08-05T14:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T15:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-zoom-description",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "採用面談",
+      "description": "参加リンク: <a href=\"https://zoom.us/j/98765432100\">https://zoom.us/j/98765432100</a><br>よろしくお願いします",
+      "start": {
+        "dateTime": "2026-08-05T16:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T16:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-declined",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "辞退済みMTG",
+      "hangoutLink": "https://meet.google.com/xxx-yyyy-zzz",
+      "start": {
+        "dateTime": "2026-08-05T17:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T17:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "attendees": [
+        {
+          "email": "me@example.com",
+          "self": true,
+          "responseStatus": "declined"
+        }
+      ]
+    },
+    {
+      "id": "ev-cancelled",
+      "eventType": "default",
+      "status": "cancelled",
+      "summary": "キャンセル済みMTG",
+      "start": {
+        "dateTime": "2026-08-05T18:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T18:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-no-title",
+      "eventType": "default",
+      "status": "confirmed",
+      "start": {
+        "dateTime": "2026-08-05T20:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T21:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-ansi-injection",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "\u001b[31m緊急\u001b[0m\u0007対応",
+      "location": "https://us02web.zoom.us/j/555\u001b]52;c;evil\u0007",
+      "start": {
+        "dateTime": "2026-08-05T21:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T22:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-empty-summary",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "",
+      "start": {
+        "dateTime": "2026-08-05T22:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T22:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-fake-zoom",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "偽Zoomドメイン",
+      "location": "https://fakezoom.us/j/111222333",
+      "start": {
+        "dateTime": "2026-08-05T23:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {
+        "dateTime": "2026-08-05T23:30:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      }
+    },
+    {
+      "id": "ev-broken",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "深夜バッチ対応",
+      "start": {
+        "dateTime": "2026-08-05T23:00:00+09:00",
+        "timeZone": "Asia/Tokyo"
+      },
+      "end": {}
+    },
+    {
+      "id": "ev-negative-offset",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "US東部時間イベント",
+      "start": {
+        "dateTime": "2026-08-05T10:00:00-05:00",
+        "timeZone": "America/New_York"
+      },
+      "end": {
+        "dateTime": "2026-08-05T11:00:00-05:00",
+        "timeZone": "America/New_York"
+      }
+    },
+    {
+      "id": "ev-bad-datetime",
+      "eventType": "default",
+      "status": "confirmed",
+      "summary": "壊れた日時",
+      "start": {
+        "dateTime": "invalid-date"
+      },
+      "end": {
+        "dateTime": "invalid-date"
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "summary": "リモート勤務",
+    "allDay": true,
+    "startTs": null,
+    "endTs": null,
+    "startHM": null,
+    "endHM": null,
+    "url": null
+  },
+  {
+    "summary": "全社イベント",
+    "allDay": true,
+    "startTs": null,
+    "endTs": null,
+    "startHM": null,
+    "endHM": null,
+    "url": null
+  },
+  {
+    "summary": "⚠ 深夜バッチ対応",
+    "allDay": true,
+    "startTs": null,
+    "endTs": null,
+    "startHM": null,
+    "endHM": null,
+    "url": null
+  },
+  {
+    "summary": "⚠ 壊れた日時",
+    "allDay": true,
+    "startTs": null,
+    "endTs": null,
+    "startHM": null,
+    "endHM": null,
+    "url": null
+  },
+  {
+    "summary": "☀️ 集中時間",
+    "allDay": false,
+    "startTs": 1785855600,
+    "endTs": 1785888000,
+    "startHM": "00:00",
+    "endHM": "09:00",
+    "url": null
+  },
+  {
+    "summary": "定例MTG",
+    "allDay": false,
+    "startTs": 1785895200,
+    "endTs": 1785898800,
+    "startHM": "11:00",
+    "endHM": "12:00",
+    "url": "https://meet.google.com/abc-defg-hij"
+  },
+  {
+    "summary": "UTC表記イベント",
+    "allDay": false,
+    "startTs": 1785898800,
+    "endTs": 1785902400,
+    "startHM": "12:00",
+    "endHM": "13:00",
+    "url": null
+  },
+  {
+    "summary": "ミリ秒付きイベント",
+    "allDay": false,
+    "startTs": 1785902400,
+    "endTs": 1785904200,
+    "startHM": "13:00",
+    "endHM": "13:30",
+    "url": null
+  },
+  {
+    "summary": "社外MTG (Zoom)",
+    "allDay": false,
+    "startTs": 1785906000,
+    "endTs": 1785909600,
+    "startHM": "14:00",
+    "endHM": "15:00",
+    "url": "https://us02web.zoom.us/j/1234567890?pwd=abcDEF"
+  },
+  {
+    "summary": "採用面談",
+    "allDay": false,
+    "startTs": 1785913200,
+    "endTs": 1785915000,
+    "startHM": "16:00",
+    "endHM": "16:30",
+    "url": "https://zoom.us/j/98765432100"
+  },
+  {
+    "summary": "(無題)",
+    "allDay": false,
+    "startTs": 1785927600,
+    "endTs": 1785931200,
+    "startHM": "20:00",
+    "endHM": "21:00",
+    "url": null
+  },
+  {
+    "summary": "[31m緊急[0m対応",
+    "allDay": false,
+    "startTs": 1785933000,
+    "endTs": 1785934800,
+    "startHM": "21:30",
+    "endHM": "22:00",
+    "url": "https://us02web.zoom.us/j/555"
+  },
+  {
+    "summary": "(無題)",
+    "allDay": false,
+    "startTs": 1785934800,
+    "endTs": 1785936600,
+    "startHM": "22:00",
+    "endHM": "22:30",
+    "url": null
+  },
+  {
+    "summary": "偽Zoomドメイン",
+    "allDay": false,
+    "startTs": 1785938400,
+    "endTs": 1785940200,
+    "startHM": "23:00",
+    "endHM": "23:30",
+    "url": null
+  },
+  {
+    "summary": "US東部時間イベント",
+    "allDay": false,
+    "startTs": 1785942000,
+    "endTs": 1785945600,
+    "startHM": "00:00",
+    "endHM": "01:00",
+    "url": null
+  }
+]
