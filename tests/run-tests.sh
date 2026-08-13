@@ -7,15 +7,6 @@ cd "$(dirname "$0")"
 # fixtureの期待HM値はJST前提(HM表示はepochからローカルTZで導出されるため固定する)
 export TZ=Asia/Tokyo
 
-# 「ghが無い」テストでPATHから除外するため、スタブ追加前に実物のghが置かれている
-# 全ディレクトリを控えておく(CI環境ではPATH上に複数のgh配置がある場合があるため、
-# command -vが返す最初の1件だけでは不十分)
-REAL_GH_DIRS=""
-IFS=: read -r -a __path_dirs <<<"$PATH"
-for __d in "${__path_dirs[@]}"; do
-  [[ -n $__d && -x "$__d/gh" ]] && REAL_GH_DIRS+="$__d"$'\n'
-done
-unset __path_dirs __d
 
 failures=0
 
@@ -742,21 +733,24 @@ assert_eq "fetch_runs: ロック競合時はlast_fetch_epochを変えない" "12
 exec 9>&-
 rm -f "$cache_file"
 
-# gh未インストール時は落とさずエラー表示のみに留める
-# スタブだけでなく実物のghが入っている全ディレクトリをPATHから除く。
-# bashのコマンドハッシュキャッシュが古いghのパスを覚えていないようクリアする
-gh_missing_path=$(printf '%s' "$PATH" | tr ':' '\n' \
-  | grep -vxF "$gh_stub_dir" | grep -vxF -f <(printf '%s' "$REAL_GH_DIRS") | paste -sd: -)
-if PATH="$gh_missing_path" command -v gh >/dev/null 2>&1; then
-  echo "NG: gh未インストールテストの前提が崩れている(PATH操作後もghが見つかる: $(PATH="$gh_missing_path" command -v gh))"
+# gh未インストール時は落とさずエラー表示のみに留める。
+# ghを含むPATHディレクトリを丸ごと除外すると同居する他コマンド(mkdir/flock等)まで
+# 失われる(CI環境ではghが/usr/bin等の共有ディレクトリに入っている)ため、
+# fetch_runsが実際に必要とする最小限のコマンドだけをシンボリックリンクした
+# 専用ディレクトリをPATHとして使い、ghだけを不在にする
+gh_missing_dir=$(mktemp -d)
+for tool in jq mkdir flock date stat mktemp mv timeout grep find cat rm chmod bash sh; do
+  tool_path=$(command -v "$tool" 2>/dev/null) || continue
+  ln -s "$tool_path" "$gh_missing_dir/$tool"
+done
+if PATH="$gh_missing_dir" command -v gh >/dev/null 2>&1; then
+  echo "NG: gh未インストールテストの前提が崩れている(PATH操作後もghが見つかる: $(PATH="$gh_missing_dir" command -v gh))"
   failures=$((failures + 1))
 fi
 fetched_repo="" groups_json="[]" force_network=1
-hash -r
-PATH="$gh_missing_path" fetch_runs
-hash -r
+PATH="$gh_missing_dir" fetch_runs
 assert_contains "fetch_runs: gh未インストールでも例外にせずエラー表示する" "$fetch_error" "gh コマンドが必要です"
-rm -rf "$gh_stub_dir"
+rm -rf "$gh_stub_dir" "$gh_missing_dir"
 
 # --- actions-pane.sh render: 表示内容の検証 ---
 strip_osc8() { sed -e 's/\x1b\]8;;[^\x1b]*\x1b\\//g'; }
