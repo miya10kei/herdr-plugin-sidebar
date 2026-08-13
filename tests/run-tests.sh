@@ -564,7 +564,9 @@ rm -f "$CACHE_DIR/gh-login"
 resolve_login_status=0
 GH_STUB_MODE=badformat resolve_login >/dev/null 2>"$stderr_file" || resolve_login_status=$?
 assert_eq "resolve_login: ghが成功しても不正な形式の出力は1を返す" "1" "$resolve_login_status"
-assert_eq "resolve_login: 不正な形式の出力はキャッシュに書かない" "" "$([[ -s $CACHE_DIR/gh-login ]] && cat "$CACHE_DIR/gh-login" || true)"
+gh_login_cache_content=""
+[[ -s $CACHE_DIR/gh-login ]] && gh_login_cache_content=$(cat "$CACHE_DIR/gh-login")
+assert_eq "resolve_login: 不正な形式の出力はキャッシュに書かない" "" "$gh_login_cache_content"
 rm -rf "$login_stub_dir"
 
 # --- fetch_runs: ghスタブで成功/失敗経路を検証 ---
