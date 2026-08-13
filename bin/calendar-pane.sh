@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2154  # stderr_file等はlib/pane-common.shで定義・使用される
 # Googleカレンダーの予定をリスト表示するherdr pane
 #   h/l: 前日/翌日  t: 今日  r: 手動更新  q: 終了
 #   データ取得は5分毎、描画は1分毎(終了予定のローライト・開始5分前の⏰強調)
@@ -7,7 +8,7 @@
 set -u
 
 CALENDAR_ID="${GCAL_CALENDAR_ID:-primary}"
-CACHE_DIR="${HERDR_PLUGIN_STATE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/herdr-plugin-google-calendar}/cache"
+CACHE_DIR="${HERDR_PLUGIN_STATE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/herdr-plugin-sidebar}/cache"
 FETCH_INTERVAL_SEC=300
 GWS_TIMEOUT_SEC=15
 RETRY_INTERVAL_SEC=60
@@ -25,6 +26,8 @@ C_ERROR=$'\e[31m'
 
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 parse_filter="$script_dir/../lib/parse_events.jq"
+# shellcheck source=../lib/pane-common.sh disable=SC1091
+source "$script_dir/../lib/pane-common.sh"
 
 day_offset=0
 events_json="[]"
@@ -34,49 +37,17 @@ force_network=0
 last_fetch_epoch=0
 last_fetch_hm="--:--"
 fetch_error=""
-stderr_file=""
 
 main() {
   if ! command -v gws >/dev/null || ! command -v jq >/dev/null; then
     echo "エラー: gws と jq が必要です" >&2
     exit 1
   fi
-  stderr_file=$(mktemp)
-  trap cleanup EXIT
-  trap 'exit 0' INT TERM
-  trap : WINCH
-  printf '\e[?25l'
-  local timeout key rest read_status
-  while :; do
-    if should_fetch "$(date +%s)"; then
-      need_fetch=0
-      fetch_events
-    fi
-    render
-    timeout=$((60 - 10#$(date +%S)))
-    ((timeout < 1)) && timeout=1
-    key=""
-    IFS= read -rsn1 -t "$timeout" key
-    read_status=$?
-    # 1: EOF(stdin喪失) / >128: タイムアウトまたはシグナル
-    ((read_status == 1)) && exit 0
-    ((read_status > 128)) && key=""
-    if [[ $key == $'\e' ]]; then
-      rest=""
-      IFS= read -rsn2 -t 0.05 rest || rest=""
-      key="$key$rest"
-    fi
-    [[ -n $key ]] && handle_key "$key"
-  done
+  pane_common_init
+  run_pane_loop
 }
 
-# キャッシュが存在し、5分以内に取得されたものかを判定する
-cache_fresh() {
-  local file="$1" mtime
-  [[ -s $file ]] || return 1
-  mtime=$(stat -c %Y "$file") || return 1
-  (($(date +%s) - mtime < FETCH_INTERVAL_SEC))
-}
+pane_fetch() { fetch_events; }
 
 # キャッシュ内容のスキーマ検証。破損・改竄されたキャッシュを表示や
 # 算術評価(classify_event)に到達させないための多層防御
@@ -101,11 +72,6 @@ classify_event() {
   fi
 }
 
-cleanup() {
-  [[ -n $stderr_file ]] && rm -f "$stderr_file"
-  printf '\e[?25h\e[0m\n'
-}
-
 date_label() {
   local day="$1" weekdays=(月 火 水 木 金 土 日) weekday offset_label
   weekday=${weekdays[$(date -d "$day" +%u) - 1]}
@@ -116,15 +82,6 @@ date_label() {
     *) offset_label="" ;;
   esac
   printf '%s (%s)%s' "$day" "$weekday" "$offset_label"
-}
-
-# 直近のstderrから制御文字・書式文字を除いた末尾1行(先頭80文字)を返す
-# (認証切れ等の切り分け用。除去はイベント本文と同じくCc/Cf対象)
-error_hint() {
-  local line
-  line=$(grep -v '^[[:space:]]*$' "$stderr_file" | tail -n 1 \
-    | jq -Rr 'gsub("[\\p{Cc}\\p{Cf}]"; "")')
-  printf '%s' "${line:0:80}"
 }
 
 # 取得失敗時、同日の古いキャッシュがあればエラー表示付きでそれを見せる
@@ -139,7 +96,7 @@ fallback_to_stale_cache() {
 
 fetch_events() {
   local day cache_file attempt_epoch time_min time_max params response parsed
-  local gws_status hint lock_fd cache_tmp
+  local gws_status hint
   day=$(target_date)
   cache_file="$CACHE_DIR/events-$day.json"
 
@@ -159,14 +116,11 @@ fetch_events() {
   fi
   # 同時fetchの抑止: 他インスタンスが取得中なら譲る。last_fetch_epochを
   # 更新せずに戻ることで、次のtickで勝者が書いたキャッシュを拾える
-  exec {lock_fd}>"$CACHE_DIR/.fetch.lock"
-  if ! flock -n "$lock_fd"; then
-    exec {lock_fd}>&-
-    return
-  fi
+  # ロック取得できなければ「他インスタンスに譲る」という正常系なので0を返す
+  acquire_fetch_lock "$CACHE_DIR/.fetch.lock" || return 0
   # ロック待ちの間に他インスタンスが取得完了した可能性を再確認する
   if ((force_network == 0)) && cache_fresh "$cache_file" && cache_valid "$cache_file"; then
-    exec {lock_fd}>&-
+    release_fetch_lock
     load_cache "$cache_file" "$day"
     fetch_error=""
     return
@@ -197,25 +151,24 @@ fetch_events() {
     fi
     fetch_error="⚠ 取得失敗 $(date +%H:%M)${hint:+ $hint}"
     fallback_to_stale_cache "$cache_file" "$day" "$attempt_epoch"
-    exec {lock_fd}>&-
+    release_fetch_lock
     return
   fi
   if ! parsed=$(jq -f "$parse_filter" <<<"$response" 2>"$stderr_file") || [[ -z $parsed ]]; then
     hint=$(error_hint)
     fetch_error="⚠ 解析失敗 $(date +%H:%M)${hint:+ $hint}"
     fallback_to_stale_cache "$cache_file" "$day" "$attempt_epoch"
-    exec {lock_fd}>&-
+    release_fetch_lock
     return
   fi
   events_json="$parsed"
   fetched_day="$day"
   fetch_error=""
   last_fetch_hm=$(date +%H:%M)
-  cache_tmp=$(mktemp -p "$CACHE_DIR")
-  printf '%s\n' "$parsed" >"$cache_tmp" && mv "$cache_tmp" "$cache_file"
+  write_cache_atomic "$CACHE_DIR" "$cache_file" "$parsed"
   # 閲覧しなくなった日付のキャッシュを掃除する
-  find "$CACHE_DIR" -name 'events-*.json' -mtime +7 -delete 2>/dev/null
-  exec {lock_fd}>&-
+  prune_cache "$CACHE_DIR" 'events-*.json' 7
+  release_fetch_lock
 }
 
 handle_key() {

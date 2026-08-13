@@ -11,6 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: shellcheck
-        run: shellcheck bin/*.sh tests/run-tests.sh
+        run: shellcheck bin/*.sh lib/pane-common.sh tests/run-tests.sh
       - name: unit tests
         run: ./tests/run-tests.sh

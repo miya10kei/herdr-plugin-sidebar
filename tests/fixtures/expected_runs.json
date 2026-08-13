@@ -1,0 +1,187 @@
+[
+  {
+    "key": "pr:12",
+    "prNumber": 12,
+    "title": "GHA表示機能追加",
+    "prState": "OPEN",
+    "headingUrl": "https://github.com/owner/repo/pull/12",
+    "latestTs": 1786583100,
+    "runCount": 3,
+    "attention": "alert",
+    "runs": [
+      {
+        "class": "running",
+        "name": "Web VRT",
+        "createdTs": 1786583100,
+        "running": true,
+        "url": "https://github.com/owner/repo/actions/runs/102"
+      },
+      {
+        "class": "success",
+        "name": "CI",
+        "createdTs": 1786582800,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/101"
+      },
+      {
+        "class": "success",
+        "name": "(workflow不明)",
+        "createdTs": 1786582200,
+        "running": false,
+        "url": null
+      }
+    ]
+  },
+  {
+    "key": "branch:v2026.8.12.2",
+    "prNumber": null,
+    "title": "v2026.8.12.2",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 1786533825,
+    "runCount": 1,
+    "attention": "ok",
+    "runs": [
+      {
+        "class": "success",
+        "name": "Release",
+        "createdTs": 1786533825,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/105"
+      }
+    ]
+  },
+  {
+    "key": "branch:develop",
+    "prNumber": null,
+    "title": "develop",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 1786533000,
+    "runCount": 1,
+    "attention": "ok",
+    "runs": [
+      {
+        "class": "success",
+        "name": "Guard main PR",
+        "createdTs": 1786533000,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/104"
+      }
+    ]
+  },
+  {
+    "key": "pr:11",
+    "prNumber": 11,
+    "title": "キャッシュ修正",
+    "prState": "MERGED",
+    "headingUrl": "https://github.com/owner/repo/pull/11",
+    "latestTs": 1786528800,
+    "runCount": 1,
+    "attention": "ok",
+    "runs": [
+      {
+        "class": "success",
+        "name": "Auto update branch",
+        "createdTs": 1786528800,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/103"
+      }
+    ]
+  },
+  {
+    "key": "pr:999",
+    "prNumber": 999,
+    "title": "古い変更",
+    "prState": null,
+    "headingUrl": "https://github.com/owner/repo/pull/999",
+    "latestTs": 1786438800,
+    "runCount": 1,
+    "attention": "alert",
+    "runs": [
+      {
+        "class": "failure",
+        "name": "CI",
+        "createdTs": 1786438800,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/106"
+      }
+    ]
+  },
+  {
+    "key": "branch:attack[31m緊急[0m対応branch",
+    "prNumber": null,
+    "title": "attack[31m緊急[0m対応branch",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 1786435200,
+    "runCount": 1,
+    "attention": "neutral",
+    "runs": [
+      {
+        "class": "neutral",
+        "name": "[31m緊急[0m対応",
+        "createdTs": 1786435200,
+        "running": false,
+        "url": null
+      }
+    ]
+  },
+  {
+    "key": "branch:misc2",
+    "prNumber": null,
+    "title": "misc2",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 1786323600,
+    "runCount": 1,
+    "attention": "alert",
+    "runs": [
+      {
+        "class": "failure",
+        "name": "Timeout Job",
+        "createdTs": 1786323600,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/111"
+      }
+    ]
+  },
+  {
+    "key": "branch:misc",
+    "prNumber": null,
+    "title": "misc",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 1786320000,
+    "runCount": 1,
+    "attention": "neutral",
+    "runs": [
+      {
+        "class": "neutral",
+        "name": "Old Job",
+        "createdTs": 1786320000,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/110"
+      }
+    ]
+  },
+  {
+    "key": "branch:weird",
+    "prNumber": null,
+    "title": "weird",
+    "prState": null,
+    "headingUrl": null,
+    "latestTs": 0,
+    "runCount": 1,
+    "attention": "neutral",
+    "runs": [
+      {
+        "class": "neutral",
+        "name": "⚠ CI",
+        "createdTs": 0,
+        "running": false,
+        "url": "https://github.com/owner/repo/actions/runs/109"
+      }
+    ]
+  }
+]
