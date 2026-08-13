@@ -1,9 +1,9 @@
-id = "miya10kei.google-calendar"
-name = "Google Calendar"
-version = "0.2.0"
+id = "miya10kei.sidebar"
+name = "Sidebar"
+version = "0.3.0"
 # 0.7.5のtarget-pane単独指定の回避策(bin/sync-panes.sh)は0.7.5でのみ検証済み
 min_herdr_version = "0.7.5"
-description = "Googleカレンダーの予定を全workspaceのサイドバー風ペインに表示する (gws + jq)"
+description = "Googleカレンダーの予定とGitHub Actionsの状況を全workspaceのサイドバー風ペインに表示する (gws + gh + jq)"
 # bin/calendar-pane.sh がGNU date依存のためlinuxのみ
 platforms = ["linux"]
 
@@ -11,6 +11,12 @@ platforms = ["linux"]
 id = "events"
 title = "📅 Calendar"
 command = ["bash", "bin/calendar-pane.sh"]
+placement = "split"
+
+[[panes]]
+id = "actions"
+title = "🐙 Actions"
+command = ["bash", "bin/actions-pane.sh"]
 placement = "split"
 
 # herdr起動時に全workspaceへペインを開く
@@ -26,16 +32,23 @@ command = ["bash", "bin/sync-panes.sh"]
 on = "worktree.created"
 command = ["bash", "bin/sync-panes.sh"]
 
-# 手動同期: herdr plugin action invoke miya10kei.google-calendar.sync-panes
+# 手動同期: herdr plugin action invoke miya10kei.sidebar.sync-panes
 [[actions]]
 id = "sync-panes"
-title = "Open calendar pane in all workspaces"
+title = "Open calendar/actions panes in all workspaces"
 contexts = ["workspace"]
 command = ["bash", "bin/sync-panes.sh"]
 
-# 現在のworkspaceでペインをトグル(閉じたworkspaceは自動オープンから除外)
+# 現在のworkspaceで両ペインをまとめてトグル(閉じたworkspaceは自動オープンから除外)
 [[actions]]
 id = "toggle"
-title = "Toggle calendar pane in current workspace"
+title = "Toggle calendar/actions panes in current workspace"
 contexts = ["workspace"]
-command = ["bash", "bin/toggle-pane.sh"]
+command = ["bash", "bin/toggle-pane.sh", "all"]
+
+# Actionsペインだけトグル
+[[actions]]
+id = "toggle-actions"
+title = "Toggle actions pane in current workspace"
+contexts = ["workspace"]
+command = ["bash", "bin/toggle-pane.sh", "actions"]

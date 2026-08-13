@@ -1,0 +1,135 @@
+{
+  "repo": "owner/repo",
+  "prs": [
+    {
+      "number": 12,
+      "title": "GHA表示機能追加",
+      "state": "OPEN",
+      "headRefName": "feature/gha-status"
+    },
+    {
+      "number": 11,
+      "title": "キャッシュ修正",
+      "state": "MERGED",
+      "headRefName": "develop"
+    },
+    {
+      "number": 9,
+      "title": "旧PR",
+      "state": "CLOSED",
+      "headRefName": "feature/old"
+    }
+  ],
+  "runs": [
+    {
+      "workflowName": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "feature/gha-status",
+      "event": "pull_request",
+      "displayTitle": "GHA表示機能追加",
+      "createdAt": "2026-08-13T01:00:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/101"
+    },
+    {
+      "workflowName": "Web VRT",
+      "status": "in_progress",
+      "conclusion": null,
+      "headBranch": "feature/gha-status",
+      "event": "pull_request",
+      "displayTitle": "GHA表示機能追加",
+      "createdAt": "2026-08-13T01:05:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/102"
+    },
+    {
+      "workflowName": "",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "feature/gha-status",
+      "event": "pull_request",
+      "displayTitle": "GHA表示機能追加",
+      "createdAt": "2026-08-13T00:50:00Z",
+      "url": null
+    },
+    {
+      "workflowName": "Auto update branch",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "develop",
+      "event": "push",
+      "displayTitle": "キャッシュ修正 (#11)",
+      "createdAt": "2026-08-12T10:00:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/103"
+    },
+    {
+      "workflowName": "Guard main PR",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "develop",
+      "event": "push",
+      "displayTitle": "develop -> main for v2026.8.12.2",
+      "createdAt": "2026-08-12T11:10:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/104"
+    },
+    {
+      "workflowName": "Release",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "v2026.8.12.2",
+      "event": "release",
+      "displayTitle": "v2026.8.12.2",
+      "createdAt": "2026-08-12T11:23:45Z",
+      "url": "https://github.com/owner/repo/actions/runs/105"
+    },
+    {
+      "workflowName": "CI",
+      "status": "completed",
+      "conclusion": "failure",
+      "headBranch": "old-feature",
+      "event": "push",
+      "displayTitle": "古い変更 (#999)",
+      "createdAt": "2026-08-11T09:00:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/106"
+    },
+    {
+      "workflowName": "\u001b[31m緊急\u001b[0m\u0007対応",
+      "status": "completed",
+      "conclusion": "neutral",
+      "headBranch": "attack\u001b[31m緊急\u001b[0m\u0007対応branch",
+      "event": "push",
+      "displayTitle": "no pr ref here",
+      "createdAt": "2026-08-11T08:00:00Z",
+      "url": "https://us02web.zoom.us/j/555\u001b]52;c;evil\u0007"
+    },
+    {
+      "workflowName": "Timeout Job",
+      "status": "completed",
+      "conclusion": "timed_out",
+      "headBranch": "misc2",
+      "event": "push",
+      "displayTitle": "misc2 change",
+      "createdAt": "2026-08-10T01:00:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/111"
+    },
+    {
+      "workflowName": "Old Job",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "headBranch": "misc",
+      "event": "push",
+      "displayTitle": "misc change",
+      "createdAt": "2026-08-10T00:00:00Z",
+      "url": "https://github.com/owner/repo/actions/runs/110"
+    },
+    {
+      "workflowName": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "headBranch": "weird",
+      "event": "push",
+      "displayTitle": "no ref",
+      "createdAt": "not-a-date",
+      "url": "https://github.com/owner/repo/actions/runs/109"
+    }
+  ]
+}
